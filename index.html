@@ -1,24 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <title>Lokesh Prabu J | AI & Full-Stack Developer</title>
-  <meta name="description" content="Lokesh Prabu J is an AI and Full-Stack Developer specializing in building scalable applications. Explore his portfolio, skills, and projects." />
+  <meta name="description"
+    content="Lokesh Prabu J is an AI and Full-Stack Developer specializing in building scalable applications. Explore his portfolio, skills, and projects." />
   <meta name="author" content="Lokesh Prabu J" />
   <meta name="keywords" content="AI Developer, Full-Stack Developer, Web Developer, Portfolio, Lokesh Prabu J" />
 
   <!-- Open Graph Meta Tags -->
   <meta property="og:title" content="Lokesh Prabu J | AI & Full-Stack Developer" />
-  <meta property="og:description" content="AI and Full-Stack Developer building scalable applications. Explore my portfolio, skills, and projects." />
+  <meta property="og:description"
+    content="AI and Full-Stack Developer building scalable applications. Explore my portfolio, skills, and projects." />
   <meta property="og:image" content="images/profile.jpg" />
   <meta property="og:url" content="https://lokeshtheprogrammer.github.io/Portfolio/" />
   <meta property="og:type" content="website" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
+  <canvas id="bg-canvas"></canvas>
   <div class="page">
     <!-- NAVBAR -->
     <header class="navbar">
@@ -35,140 +41,141 @@
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#experience" class="nav-link">Internships</a>
         <a href="#certifications" class="nav-link">Certifications</a>
+        <a href="admin.html" class="nav-link" style="color: #ef4444;">Admin</a>
         <a href="#contact" class="nav-link nav-link-primary">Contact</a>
       </nav>
     </header>
 
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="hero-left">
-    <div class="hero-pill">
-      <span class="hero-pill-dot"></span>
-      Open to Software / AI / Full-Stack roles
-    </div>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-left">
+        <div class="hero-pill">
+          <span class="hero-pill-dot"></span>
+          Open to Software / AI / Full-Stack roles
+        </div>
 
-    <h1 class="hero-title">
-      Hi, I'm <span>Lokesh</span> <br />
-      AI & Full-Stack Developer.
-    </h1>
+        <h1 class="hero-title" id="hero-title-text">
+          Hi, I'm <span>Lokesh</span> <br />
+          AI & Full-Stack Developer.
+        </h1>
 
-    <p class="hero-tagline">
-      I build scalable full-stack and AI-powered applications that solve real-world problems
-      and improve user experience using automation and performance-driven engineering.
-    </p>
+        <p class="hero-tagline" id="hero-tagline-text">
+          I build scalable full-stack and AI-powered applications that solve real-world problems
+          and improve user experience using automation and performance-driven engineering.
+        </p>
 
-    <div class="hero-buttons">
-      <a href="https://drive.google.com/file/d/1KcAXFcUFQyCfoX0aEwZnZi-ZdnV8lRWX/view?usp=sharing"
-         class="btn btn-primary" target="_blank" rel="noopener">📄 Download Resume</a>
-      <a href="#contact" class="btn btn-outline">💬 Contact Me</a>
-    </div>
-  </div>
-
-  <div class="hero-right">
-    <div class="profile-card">
-      <div class="profile-avatar-wrap">
-        <img src="images/profile.jpg" alt="Profile photo" class="profile-avatar" />
-        <div class="profile-badge">
-          <span class="dot"></span>
-          Available for Internships & Full-time
+        <div class="hero-buttons">
+          <a href="https://drive.google.com/file/d/1KcAXFcUFQyCfoX0aEwZnZi-ZdnV8lRWX/view?usp=sharing"
+            class="btn btn-primary resume-link" target="_blank" rel="noopener">📄 Download Resume</a>
+          <a href="#contact" class="btn btn-outline">💬 Contact Me</a>
         </div>
       </div>
 
-      <div class="profile-info-main">
-        <div>
-          <div class="profile-name">Lokesh Prabu J</div>
-          <div class="profile-role">AI & Full-Stack Developer</div>
-        </div>
-        <div class="profile-tag">Chennai, India</div>
-      </div>
+      <div class="hero-right">
+        <div class="profile-card">
+          <div class="profile-avatar-wrap">
+            <img src="images/profile.jpg" alt="Profile photo" class="profile-avatar" id="profile-img" />
+            <div class="profile-badge">
+              <span class="dot"></span>
+              Available for Internships & Full-time
+            </div>
+          </div>
 
-      <div class="profile-stats">
-        <div class="profile-stat">
-          <strong>AWS Cloud Practitioner</strong>
-          Python · Node.js · TensorFlow · AWS
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+          <div class="profile-info-main">
+            <div>
+              <div class="profile-name" id="profile-name-text">Lokesh Prabu J</div>
+              <div class="profile-role" id="profile-role-text">AI & Full-Stack Developer</div>
+            </div>
+            <div class="profile-tag" id="profile-location-text">Chennai, India</div>
+          </div>
 
-<!-- BIO -->
-<section id="bio" class="reveal">
-  <div class="section-header">
-    <h2 class="section-title">Bio</h2>
-    <p class="section-subtitle">Professional summary in a nutshell.</p>
-  </div>
-
-  <div class="card">
-    <div class="card-body">
-      I’m a final-year B.E Computer Science Engineering student at Saveetha School of Engineering (SIMATS), Chennai.
-I aspire to build a career in Software Development with strong interest in AI and Full-Stack engineering.
-<br /><br />
-I have hands-on experience in backend development, REST APIs, cloud deployment and AI-based applications, and
-I enjoy applying technology to solve practical, real-world problems.
-<br /><br />
-Outside academics, I enjoy exploring new tech tools, competitive coding, chess and reading technology blogs.
-I’m always excited to learn, collaborate and grow both personally and professionally.
-
-    </div>
-  </div>
-</section>
-
-<section id="education" class="reveal">
-  <div class="section-header">
-    <h2 class="section-title">Educational Background</h2>
-    <p class="section-subtitle">Academic journey & achievements.</p>
-  </div>
-
-  <div class="cards-grid">
-
-    <!-- B.E -->
-    <div class="card edu-card">
-      <div class="edu-header">
-        <img src="images/simats.png" alt="SIMATS Logo" class="edu-logo" />
-        <div>
-          <h3 class="card-title">B.E — Computer Science and Engineering</h3>
-          <span class="card-pill">2022 – 2026</span>
+          <div class="profile-stats">
+            <div class="profile-stat">
+              <strong>AWS Cloud Practitioner</strong>
+              Python · Node.js · TensorFlow · AWS
+            </div>
+          </div>
         </div>
       </div>
-      <div class="card-body">
-        Saveetha School of Engineering, SIMATS University, Chennai<br>
-        <strong>CGPA: 8.74 / 10</strong>
-      </div>
-    </div>
+    </section>
 
-    <!-- HSC -->
-    <div class="card edu-card">
-      <div class="edu-header">
-        <img src="images/aim1.jpg" alt="AIM School Logo" class="edu-logo" />
-        <div>
-          <h3 class="card-title">HSC — Higher Secondary</h3>
-          <span class="card-pill">Completed</span>
+    <!-- BIO -->
+    <section id="bio" class="reveal">
+      <div class="section-header">
+        <h2 class="section-title">Bio</h2>
+        <p class="section-subtitle">Professional summary in a nutshell.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-body" id="bio-text">
+          I’m a final-year B.E Computer Science Engineering student at Saveetha School of Engineering (SIMATS), Chennai.
+          I aspire to build a career in Software Development with strong interest in AI and Full-Stack engineering.
+          <br /><br />
+          I have hands-on experience in backend development, REST APIs, cloud deployment and AI-based applications, and
+          I enjoy applying technology to solve practical, real-world problems.
+          <br /><br />
+          Outside academics, I enjoy exploring new tech tools, competitive coding, chess and reading technology blogs.
+          I’m always excited to learn, collaborate and grow both personally and professionally.
+
         </div>
       </div>
-      <div class="card-body">
-        AIM Matric Hr. Sec. School, Arani<br>
-        <strong>Percentage: 82%</strong>
-      </div>
-    </div>
+    </section>
 
-    <!-- SSLC -->
-    <div class="card edu-card">
-      <div class="edu-header">
-        <img src="images/aim.jpg" alt="AIM School Logo" class="edu-logo" />
-        <div>
-          <h3 class="card-title">SSLC — Secondary School</h3>
-          <span class="card-pill">Completed</span>
+    <section id="education" class="reveal">
+      <div class="section-header">
+        <h2 class="section-title">Educational Background</h2>
+        <p class="section-subtitle">Academic journey & achievements.</p>
+      </div>
+
+      <div class="cards-grid" id="education-list">
+
+        <!-- B.E -->
+        <div class="card edu-card">
+          <div class="edu-header">
+            <img src="images/simats.png" alt="SIMATS Logo" class="edu-logo" />
+            <div>
+              <h3 class="card-title">B.E — Computer Science and Engineering</h3>
+              <span class="card-pill">2022 – 2026</span>
+            </div>
+          </div>
+          <div class="card-body">
+            Saveetha School of Engineering, SIMATS University, Chennai<br>
+            <strong>CGPA: 8.74 / 10</strong>
+          </div>
         </div>
-      </div>
-      <div class="card-body">
-        AIM Matric Hr. Sec. School, Arani<br>
-        <strong>Percentage: 97%</strong>
-      </div>
-    </div>
 
-  </div>
-</section>
+        <!-- HSC -->
+        <div class="card edu-card">
+          <div class="edu-header">
+            <img src="images/aim1.jpg" alt="AIM School Logo" class="edu-logo" />
+            <div>
+              <h3 class="card-title">HSC — Higher Secondary</h3>
+              <span class="card-pill">Completed</span>
+            </div>
+          </div>
+          <div class="card-body">
+            AIM Matric Hr. Sec. School, Arani<br>
+            <strong>Percentage: 82%</strong>
+          </div>
+        </div>
+
+        <!-- SSLC -->
+        <div class="card edu-card">
+          <div class="edu-header">
+            <img src="images/aim.jpg" alt="AIM School Logo" class="edu-logo" />
+            <div>
+              <h3 class="card-title">SSLC — Secondary School</h3>
+              <span class="card-pill">Completed</span>
+            </div>
+          </div>
+          <div class="card-body">
+            AIM Matric Hr. Sec. School, Arani<br>
+            <strong>Percentage: 97%</strong>
+          </div>
+        </div>
+
+      </div>
+    </section>
 
 
 
@@ -178,7 +185,7 @@ I’m always excited to learn, collaborate and grow both personally and professi
         <h2 class="section-title">Technical Skills</h2>
         <p class="section-subtitle">Tech stack I work with.</p>
       </div>
-      <div class="scroll-row">
+      <div class="scroll-row" id="skills-list">
         <div class="card">
           <div class="skill-category-title">Programming</div>
           <div class="skill-items">Python · Java · C++ · C · Kotlin</div>
@@ -217,7 +224,7 @@ I’m always excited to learn, collaborate and grow both personally and professi
         <h2 class="section-title">Internships</h2>
         <p class="section-subtitle">Hands-on experience.</p>
       </div>
-      <div class="scroll-row">
+      <div class="scroll-row" id="internships-list">
         <div class="card">
           <div class="card-header">
             <h3 class="card-title">Infosys Springboard – Software Development Intern</h3>
@@ -249,13 +256,10 @@ I’m always excited to learn, collaborate and grow both personally and professi
       </div>
       <div class="scroll-row">
         <!-- Repeat / edit these project cards later -->
-        <div class="card project-card"
-             data-modal-type="project"
-             data-title="Hybrid CNN-ViT for Food Recognition"
-             data-img="images/food-cnnvit-placeholder.jpg"
-             data-tech="Python · TensorFlow · CNN · Vision Transformer"
-             data-desc="Hybrid CNN–Vision Transformer model for food recognition and calorie estimation with ~90% accuracy."
-             data-link="#">
+        <div class="card project-card" data-modal-type="project" data-title="Hybrid CNN-ViT for Food Recognition"
+          data-img="images/food-cnnvit-placeholder.jpg" data-tech="Python · TensorFlow · CNN · Vision Transformer"
+          data-desc="Hybrid CNN–Vision Transformer model for food recognition and calorie estimation with ~90% accuracy."
+          data-link="#">
           <div class="card-header">
             <h3 class="card-title">Hybrid CNN-ViT for Food Recognition</h3>
             <span class="card-pill">2025</span>
@@ -267,17 +271,15 @@ I’m always excited to learn, collaborate and grow both personally and professi
             Food recognition and calorie estimation using a CNN + Vision Transformer hybrid architecture.
           </div>
           <div class="card-tags">
-            <span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">CNN</span><span class="tag">ViT</span>
+            <span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">CNN</span><span
+              class="tag">ViT</span>
           </div>
         </div>
 
-        <div class="card project-card"
-             data-modal-type="project"
-             data-title="Nutri Fill – Nutrition Analysis App"
-             data-img="images/nutrifill-placeholder.jpg"
-             data-tech="Kotlin · Node.js · MongoDB · APIs"
-             data-desc="Full-stack Android app using Google Vision & Edamam APIs for food detection and nutrition analysis."
-             data-link="#">
+        <div class="card project-card" data-modal-type="project" data-title="Nutri Fill – Nutrition Analysis App"
+          data-img="images/nutrifill-placeholder.jpg" data-tech="Kotlin · Node.js · MongoDB · APIs"
+          data-desc="Full-stack Android app using Google Vision & Edamam APIs for food detection and nutrition analysis."
+          data-link="#">
           <div class="card-header">
             <h3 class="card-title">Nutri Fill – Nutrition Analysis App</h3>
             <span class="card-pill">2024</span>
@@ -289,17 +291,14 @@ I’m always excited to learn, collaborate and grow both personally and professi
             Android app that detects food, shows nutrition, and alerts deficiencies using APIs.
           </div>
           <div class="card-tags">
-            <span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">Node.js</span><span class="tag">MongoDB</span>
+            <span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">Node.js</span><span
+              class="tag">MongoDB</span>
           </div>
         </div>
 
-        <div class="card project-card"
-             data-modal-type="project"
-             data-title="Ko-Matha Dairy Farm Website"
-             data-img="images/komatha-placeholder.jpg"
-             data-tech="HTML · CSS · JS · PHP"
-             data-desc="Responsive e-commerce website for dairy products and blogs on sustainable farming."
-             data-link="#">
+        <div class="card project-card" data-modal-type="project" data-title="Ko-Matha Dairy Farm Website"
+          data-img="images/komatha-placeholder.jpg" data-tech="HTML · CSS · JS · PHP"
+          data-desc="Responsive e-commerce website for dairy products and blogs on sustainable farming." data-link="#">
           <div class="card-header">
             <h3 class="card-title">Ko-Matha Dairy Farm Website</h3>
             <span class="card-pill">2024</span>
@@ -311,7 +310,8 @@ I’m always excited to learn, collaborate and grow both personally and professi
             Website for dairy product ordering and educational content on organic farming.
           </div>
           <div class="card-tags">
-            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span>
+            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span
+              class="tag">PHP</span>
           </div>
         </div>
 
@@ -330,12 +330,8 @@ I’m always excited to learn, collaborate and grow both personally and professi
       </div>
       <div class="scroll-row">
         <!-- 10 placeholder certifications (you can replace images & text) -->
-        <div class="card cert-card"
-             data-modal-type="cert"
-             data-title="AWS Cloud Practitioner (CLF-C02)"
-             data-img="images/aws-placeholder.jpg"
-             data-org="Amazon Web Services"
-             data-link="#">
+        <div class="card cert-card" data-modal-type="cert" data-title="AWS Cloud Practitioner (CLF-C02)"
+          data-img="images/aws-placeholder.jpg" data-org="Amazon Web Services" data-link="#">
           <div class="cert-thumb-wrap">
             <img src="images/aws-placeholder.jpg" alt="AWS Cloud Practitioner" class="cert-thumb">
           </div>
@@ -344,12 +340,8 @@ I’m always excited to learn, collaborate and grow both personally and professi
           </div>
         </div>
 
-        <div class="card cert-card"
-             data-modal-type="cert"
-             data-title="Oracle AI Vector Search & APEX"
-             data-img="images/Oracle AI Vector Search.jpeg"
-             data-org="Oracle"
-             data-link="#">
+        <div class="card cert-card" data-modal-type="cert" data-title="Oracle AI Vector Search & APEX"
+          data-img="images/Oracle AI Vector Search.jpeg" data-org="Oracle" data-link="#">
           <div class="cert-thumb-wrap">
             <img src="images/Oracle AI Vector Search.jpeg" alt="Oracle AI Vector Search" class="cert-thumb">
           </div>
@@ -358,12 +350,8 @@ I’m always excited to learn, collaborate and grow both personally and professi
           </div>
         </div>
 
-        <div class="card cert-card"
-             data-modal-type="cert"
-             data-title="Google Generative AI"
-             data-img="images/google-genai-placeholde.png"
-             data-org="Google"
-             data-link="#">
+        <div class="card cert-card" data-modal-type="cert" data-title="Google Generative AI"
+          data-img="images/google-genai-placeholde.png" data-org="Google" data-link="#">
           <div class="cert-thumb-wrap">
             <img src="images/google-genai-placeholde.png" alt="Google Generative AI" class="cert-thumb">
           </div>
@@ -372,12 +360,8 @@ I’m always excited to learn, collaborate and grow both personally and professi
           </div>
         </div>
 
-        <div class="card cert-card"
-             data-modal-type="cert"
-             data-title="Artificial Intelligence"
-             data-img="images/infosys-ai-placeholder.jpeg"
-             data-org="Infosys Springboard"
-             data-link="#">
+        <div class="card cert-card" data-modal-type="cert" data-title="Artificial Intelligence"
+          data-img="images/infosys-ai-placeholder.jpeg" data-org="Infosys Springboard" data-link="#">
           <div class="cert-thumb-wrap">
             <img src="images/infosys-ai-placeholder.jpeg" alt="Infosys AI" class="cert-thumb">
           </div>
@@ -385,12 +369,8 @@ I’m always excited to learn, collaborate and grow both personally and professi
             Foundation in AI, ML and basic model building.
           </div>
         </div>
-        <div class="card cert-card"
-             data-modal-type="cert"
-             data-title="Google play Academy "
-             data-img="images/Googleplay.jpeg"
-             data-org="Google play Academy"
-             data-link="#">
+        <div class="card cert-card" data-modal-type="cert" data-title="Google play Academy "
+          data-img="images/Googleplay.jpeg" data-org="Google play Academy" data-link="#">
           <div class="cert-thumb-wrap">
             <img src="images/Googleplay.jpeg" alt="Google play " class="cert-thumb">
           </div>
@@ -399,12 +379,8 @@ I’m always excited to learn, collaborate and grow both personally and professi
           </div>
         </div>
 
-        <div class="card cert-card"
-             data-modal-type="cert"
-             data-title="IoT – NPTEL"
-             data-img="images/iot-placeholder.jpeg"
-             data-org="NPTEL"
-             data-link="#">
+        <div class="card cert-card" data-modal-type="cert" data-title="IoT – NPTEL"
+          data-img="images/iot-placeholder.jpeg" data-org="NPTEL" data-link="#">
           <div class="cert-thumb-wrap">
             <img src="images/iot-placeholder.jpeg" alt="IoT NPTEL" class="cert-thumb">
           </div>
@@ -414,12 +390,8 @@ I’m always excited to learn, collaborate and grow both personally and professi
         </div>
 
         <!-- more placeholders to make 10 -->
-        <div class="card cert-card"
-             data-modal-type="cert"
-             data-title="Prompt Engineering"
-             data-img="images/prompt-placeholder.jpg"
-             data-org="Vault of Codes"
-             data-link="#">
+        <div class="card cert-card" data-modal-type="cert" data-title="Prompt Engineering"
+          data-img="images/prompt-placeholder.jpg" data-org="Vault of Codes" data-link="#">
           <div class="cert-thumb-wrap">
             <img src="images/prompt-placeholder.jpg" alt="Prompt Engineering" class="cert-thumb">
           </div>
@@ -428,12 +400,8 @@ I’m always excited to learn, collaborate and grow both personally and professi
           </div>
         </div>
 
-        <div class="card cert-card"
-             data-modal-type="cert"
-             data-title="Qunatum Computing Basics"
-             data-img="images/qunatumcert.jpg"
-             data-org="Online Program"
-             data-link="#">
+        <div class="card cert-card" data-modal-type="cert" data-title="Qunatum Computing Basics"
+          data-img="images/qunatumcert.jpg" data-org="Online Program" data-link="#">
           <div class="cert-thumb-wrap">
             <img src="images/qunatumcert.jpg" alt="Qunatum Computing Basics" class="cert-thumb">
           </div>
@@ -442,12 +410,8 @@ I’m always excited to learn, collaborate and grow both personally and professi
           </div>
         </div>
 
-        <div class="card cert-card"
-             data-modal-type="cert"
-             data-title="Web Development Bootcamp"
-             data-img="images/webdev-placeholder.jpg"
-             data-org="Bootcamp"
-             data-link="#">
+        <div class="card cert-card" data-modal-type="cert" data-title="Web Development Bootcamp"
+          data-img="images/webdev-placeholder.jpg" data-org="Bootcamp" data-link="#">
           <div class="cert-thumb-wrap">
             <img src="images/webdev-placeholder.jpg" alt="Web Development" class="cert-thumb">
           </div>
@@ -456,12 +420,8 @@ I’m always excited to learn, collaborate and grow both personally and professi
           </div>
         </div>
 
-        <div class="card cert-card"
-             data-modal-type="cert"
-             data-title="python"
-             data-img="images/udemypython.jpg"
-             data-org="Online Program"
-             data-link="#">
+        <div class="card cert-card" data-modal-type="cert" data-title="python" data-img="images/udemypython.jpg"
+          data-org="Online Program" data-link="#">
           <div class="cert-thumb-wrap">
             <img src="images/udemypython.jpg" alt="SQL Certification" class="cert-thumb">
           </div>
@@ -470,12 +430,8 @@ I’m always excited to learn, collaborate and grow both personally and professi
           </div>
         </div>
 
-        <div class="card cert-card"
-             data-modal-type="cert"
-             data-title="Cybersecurity Basics"
-             data-img="images/cyber-placeholder.jpg"
-             data-org="Online Program"
-             data-link="#">
+        <div class="card cert-card" data-modal-type="cert" data-title="Cybersecurity Basics"
+          data-img="images/cyber-placeholder.jpg" data-org="Online Program" data-link="#">
           <div class="cert-thumb-wrap">
             <img src="images/cyber-placeholder.jpg" alt="Cybersecurity" class="cert-thumb">
           </div>
@@ -495,17 +451,35 @@ I’m always excited to learn, collaborate and grow both personally and professi
         <h2 class="section-title">Contact</h2>
         <p class="section-subtitle">Let’s build something together.</p>
       </div>
-     <div class="card">
-  <div class="contact-links">
-    <a href="mailto:jlokeshprabu@gmail.com" class="contact-btn primary">📧 Email</a>
-    <a href="https://github.com/lokeshtheprogrammer" class="contact-btn">💻 GitHub</a>
-    <a href="https://www.linkedin.com/in/lokesh-theaiengineer" class="contact-btn">🔗 LinkedIn</a>
-    <a href="https://leetcode.com/u/aimprabu720/" class="contact-btn">🧠 LeetCode</a>
-    <a href="https://www.hackerrank.com/profile/aimprabu720" class="contact-btn">⭐ HackerRank</a>
-    <a href="https://www.credly.com/users/lokeshprabu-j" class="contact-btn">🏅 Credly</a>
-    <a href="https://drive.google.com/file/d/1KcAXFcUFQyCfoX0aEwZnZi-ZdnV8lRWX/view?usp=sharing" class="contact-btn">📄 Resume</a>
-  </div>
-</div>
+      <div class="card">
+        <div class="contact-container"
+          style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;">
+          <div class="card">
+            <form id="contactForm" class="contact-form"
+              style="display: flex; flex-direction: column; gap: 15px; padding: 10px;">
+              <input type="text" id="contactName" placeholder="Your Name" class="input-field" required
+                style="width: 100%; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(148, 163, 184, 0.2); color: white; padding: 12px; border-radius: 8px;">
+              <input type="email" id="contactEmail" placeholder="Your Email" class="input-field" required
+                style="width: 100%; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(148, 163, 184, 0.2); color: white; padding: 12px; border-radius: 8px;">
+              <textarea id="contactMessage" placeholder="Your Message" rows="5" class="input-field" required
+                style="width: 100%; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(148, 163, 184, 0.2); color: white; padding: 12px; border-radius: 8px;"></textarea>
+              <button type="submit" id="contactSubmit" class="btn btn-primary" style="width: 100%;">Send
+                Message</button>
+              <p id="contactStatus" style="font-size: 14px; text-align: center; margin-top: 10px;"></p>
+            </form>
+          </div>
+          <div class="contact-links-grid" style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="mailto:jlokeshprabu@gmail.com" class="contact-btn primary">📧 Email</a>
+            <a href="https://github.com/lokeshtheprogrammer" class="contact-btn">💻 GitHub</a>
+            <a href="https://www.linkedin.com/in/lokesh-theaiengineer" class="contact-btn">🔗 LinkedIn</a>
+            <a href="https://leetcode.com/u/aimprabu720/" class="contact-btn">🧠 LeetCode</a>
+            <a href="https://www.hackerrank.com/profile/aimprabu720" class="contact-btn">⭐ HackerRank</a>
+            <a href="https://www.credly.com/users/lokeshprabu-j" class="contact-btn">🏅 Credly</a>
+            <a href="https://drive.google.com/file/d/1KcAXFcUFQyCfoX0aEwZnZi-ZdnV8lRWX/view?usp=sharing"
+              class="contact-btn resume-link">📄 Resume</a>
+          </div>
+        </div>
+      </div>
 
     </section>
 
@@ -517,17 +491,16 @@ I’m always excited to learn, collaborate and grow both personally and professi
     <!-- FOOTER -->
     <footer class="footer">
       © <span id="year"></span> Lokesh Prabu J · AI & Full-Stack Developer
+      <br>
+      <a href="admin.html"
+        style="color: #334155; text-decoration: none; font-size: 10px; margin-top: 5px; display: inline-block;">Admin
+        Login</a>
     </footer>
   </div>
 
   <!-- FLOATING WHATSAPP BUTTON -->
-  <a
-    href="https://wa.me/919597676787?text=Hi%20Lokesh,%20I%20visited%20your%20portfolio."
-    class="floating-whatsapp"
-    target="_blank"
-    rel="noopener"
-    aria-label="Chat on WhatsApp"
-  >
+  <a href="https://wa.me/919597676787?text=Hi%20Lokesh,%20I%20visited%20your%20portfolio." class="floating-whatsapp"
+    target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
     💬
   </a>
 
@@ -543,6 +516,8 @@ I’m always excited to learn, collaborate and grow both personally and professi
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
+  <script src="particles.js"></script>
 </body>
+
 </html>
