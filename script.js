@@ -171,9 +171,18 @@ import { db, collection, getDocs, doc, getDoc, addDoc } from './firebase-config.
       // 2. Projects
       const projectsSnapshot = await getDocs(collection(db, 'projects'));
       if (!projectsSnapshot.empty) {
+        // Home Page Slider
         const projectsContainer = document.querySelector('#projects .scroll-row');
-        if (projectsContainer) {
-          projectsContainer.innerHTML = '';
+        // All Projects Page
+        const allProjectsGrid = document.getElementById('all-projects-grid');
+
+        const containers = [];
+        if (projectsContainer) containers.push(projectsContainer);
+        if (allProjectsGrid) containers.push(allProjectsGrid);
+
+        if (containers.length > 0) {
+          containers.forEach(c => c.innerHTML = '');
+
           projectsSnapshot.forEach(doc => {
             const data = doc.data();
             const card = document.createElement('div');
@@ -197,8 +206,11 @@ import { db, collection, getDocs, doc, getDoc, addDoc } from './firebase-config.
                             <span class="tag">${data.subtitle}</span>
                         </div>
                     `;
-            projectsContainer.appendChild(card);
-            observer.observe(card);
+            containers.forEach(c => {
+              const clone = card.cloneNode(true);
+              c.appendChild(clone);
+              observer.observe(clone);
+            });
           });
         }
       }
@@ -206,9 +218,18 @@ import { db, collection, getDocs, doc, getDoc, addDoc } from './firebase-config.
       // 3. Certifications
       const certSnapshot = await getDocs(collection(db, 'certificates'));
       if (!certSnapshot.empty) {
+        // Home Page Slider
         const certContainer = document.querySelector('#certifications .scroll-row');
-        if (certContainer) {
-          certContainer.innerHTML = '';
+        // All Certifications Page
+        const allCertsGrid = document.getElementById('all-certifications-grid');
+
+        const containers = [];
+        if (certContainer) containers.push(certContainer);
+        if (allCertsGrid) containers.push(allCertsGrid);
+
+        if (containers.length > 0) {
+          containers.forEach(c => c.innerHTML = '');
+
           certSnapshot.forEach(doc => {
             const data = doc.data();
             const card = document.createElement('div');
@@ -227,8 +248,11 @@ import { db, collection, getDocs, doc, getDoc, addDoc } from './firebase-config.
                              ${data.subtitle}
                         </div>
                     `;
-            certContainer.appendChild(card);
-            observer.observe(card);
+            containers.forEach(c => {
+              const clone = card.cloneNode(true);
+              c.appendChild(clone);
+              observer.observe(clone);
+            });
           });
         }
       }

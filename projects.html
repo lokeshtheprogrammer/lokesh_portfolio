@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <title>Projects | Lokesh Prabu J</title>
-  <meta name="description" content="Explore the projects developed by Lokesh Prabu J, showcasing his skills in AI and Full-Stack Development." />
+  <meta name="description"
+    content="Explore the projects developed by Lokesh Prabu J, showcasing his skills in AI and Full-Stack Development." />
   <meta name="author" content="Lokesh Prabu J" />
   <meta name="keywords" content="Projects, Lokesh Prabu J, AI, Full-Stack, Developer, Portfolio" />
 
@@ -15,9 +17,11 @@
   <meta property="og:type" content="website" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <div class="page">
     <header class="navbar">
@@ -39,63 +43,9 @@
         <h2 class="section-title">All Projects</h2>
         <p class="section-subtitle">Detailed view of my work.</p>
       </div>
-      <div class="cards-grid">
-        <!-- You can add more project cards here in future -->
-        <div class="card project-card"
-             data-modal-type="project"
-             data-title="Hybrid CNN-ViT for Food Recognition"
-             data-img="images/food-cnnvit-placeholder.jpg"
-             data-tech="Python · TensorFlow · CNN · Vision Transformer"
-             data-desc="Hybrid CNN–Vision Transformer model for food recognition and calorie estimation with ~90% accuracy over curated food datasets."
-             data-link="#">
-          <div class="project-thumb-wrap">
-            <img src="images/food-cnnvit-placeholder.jpg" alt="Hybrid CNN-ViT" class="project-thumb">
-          </div>
-          <div class="card-body">
-            Built an end-to-end ML pipeline from dataset preprocessing to training, evaluation and visualization.
-          </div>
-          <div class="card-tags">
-            <span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">CNN</span><span class="tag">ViT</span>
-          </div>
-        </div>
-
-        <div class="card project-card"
-             data-modal-type="project"
-             data-title="Nutri Fill – Nutrition Analysis App"
-             data-img="images/nutrifill-placeholder.jpg"
-             data-tech="Kotlin · Node.js · MongoDB · Google Vision · Edamam API"
-             data-desc="Full-stack Android app that detects food items using Google Vision API and fetches nutrition details from Edamam APIs with meal planning features."
-             data-link="#">
-          <div class="project-thumb-wrap">
-            <img src="images/nutrifill-placeholder.jpg" alt="Nutri Fill" class="project-thumb">
-          </div>
-          <div class="card-body">
-            Focused on clean architecture, REST APIs and real-time feedback to users based on nutrition analysis.
-          </div>
-          <div class="card-tags">
-            <span class="tag">Kotlin</span><span class="tag">Android</span><span class="tag">Node.js</span><span class="tag">MongoDB</span>
-          </div>
-        </div>
-
-        <div class="card project-card"
-             data-modal-type="project"
-             data-title="Ko-Matha Dairy Farm Website"
-             data-img="images/komatha-placeholder.jpg"
-             data-tech="HTML · CSS · JavaScript · PHP"
-             data-desc="Responsive website for dairy product ordering, farm story, and best practices in organic and sustainable farming."
-             data-link="#">
-          <div class="project-thumb-wrap">
-            <img src="images/komatha-placeholder.jpg" alt="Ko-Matha Dairy Farm" class="project-thumb">
-          </div>
-          <div class="card-body">
-            Implemented front-end UI, product listing, and basic backend integration for form handling.
-          </div>
-          <div class="card-tags">
-            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span>
-          </div>
-        </div>
-
-        <!-- Add more project-card blocks as needed -->
+      <div class="cards-grid" id="all-projects-grid">
+        <!-- Dynamic content will be loaded here -->
+        <p style="color: #94a3b8;">Loading projects...</p>
       </div>
     </section>
 
@@ -118,4 +68,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>
