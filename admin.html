@@ -150,6 +150,11 @@
                 <div style="margin: 10px 0;" id="imageUploadGroup">
                     <label style="font-size: 12px; color: #94a3b8;">Image Upload</label>
                     <input type="file" id="itemImage" class="input-field" accept="image/*">
+                    <div id="previewContainer" style="display:none; margin-top:10px;">
+                        <span style="font-size:11px; color:#4ade80;">Image Selected:</span>
+                        <img id="imagePreview" src=""
+                            style="display:block; max-width:150px; margin-top:5px; border-radius:8px; border:1px solid #4ade80;">
+                    </div>
                 </div>
             </div>
 
@@ -200,6 +205,21 @@
         const resumeStatus = document.getElementById('resumeStatus');
         const progressBar = document.getElementById('uploadProgressBar');
         const progressContainer = document.getElementById('uploadProgressContainer');
+
+        // New Display Preview Handler
+        document.getElementById('itemImage').addEventListener('change', function (event) {
+            const file = event.target.files[0];
+            const previewContainer = document.getElementById('previewContainer');
+            const previewImage = document.getElementById('imagePreview');
+
+            if (file) {
+                const objectUrl = URL.createObjectURL(file);
+                previewImage.src = objectUrl;
+                previewContainer.style.display = 'block';
+            } else {
+                previewContainer.style.display = 'none';
+            }
+        });
 
         // New elements for tab management
         const addItemForm = document.getElementById('addItemForm');
@@ -470,6 +490,8 @@
             document.getElementById('itemDesc').value = '';
             document.getElementById('itemLink').value = '';
             document.getElementById('itemImage').value = '';
+            document.getElementById('previewContainer').style.display = 'none';
+            document.getElementById('imagePreview').src = '';
         }
 
         // Load Items
