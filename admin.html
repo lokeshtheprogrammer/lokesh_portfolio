@@ -100,6 +100,8 @@
             right: 20px;
         }
     </style>
+    <script type="text/javascript"
+        src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
 </head>
 
 <body>
@@ -322,6 +324,32 @@
             });
         };
 
+        // Image Compression Helper
+        async function compressImage(file) {
+            const options = {
+                maxSizeMB: 0.8,
+                maxWidthOrHeight: 1920,
+                useWebWorker: true
+            };
+            try {
+                if (file.type.startsWith('image/')) {
+                    if (typeof imageCompression !== 'undefined') {
+                        uploadStatus.textContent = 'Optimizing image...';
+                        const compressedBlob = await imageCompression(file, options);
+                        // Convert Blob back to File to preserve name
+                        return new File([compressedBlob], file.name, {
+                            type: file.type,
+                            lastModified: Date.now()
+                        });
+                    }
+                }
+                return file;
+            } catch (error) {
+                console.warn("Compression failed/skipped:", error);
+                return file;
+            }
+        }
+
         // Add Item
         addItemBtn.addEventListener('click', async () => {
             if (currentTab === 'profile') {
@@ -333,7 +361,7 @@
             const subtitle = document.getElementById('itemSubtitle').value;
             const desc = document.getElementById('itemDesc').value;
             const link = document.getElementById('itemLink').value;
-            const imageFile = document.getElementById('itemImage').files[0];
+            let imageFile = document.getElementById('itemImage').files[0];
 
             if (!title || !subtitle) {
                 alert('Title and Subtitle are required');
@@ -345,6 +373,7 @@
 
             try {
                 if (imageFile) {
+                    imageFile = await compressImage(imageFile);
                     imageUrl = await uploadWithProgress(imageFile, `${currentTab}/${Date.now()}_${imageFile.name}`);
                 }
 
@@ -373,12 +402,13 @@
             const location = document.getElementById('profLocation').value;
             const bio = document.getElementById('profBio').value;
             const heroTitle = document.getElementById('profHeroTitle').value;
-            const imageFile = document.getElementById('itemImage').files[0];
+            let imageFile = document.getElementById('itemImage').files[0];
 
             uploadStatus.textContent = 'Saving Profile...';
             try {
                 let imgUrl = '';
                 if (imageFile) {
+                    imageFile = await compressImage(imageFile);
                     imgUrl = await uploadWithProgress(imageFile, `profile/profile_photo.jpg`);
                 }
 
