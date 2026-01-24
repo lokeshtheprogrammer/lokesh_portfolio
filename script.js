@@ -169,92 +169,102 @@ import { db, collection, getDocs, doc, getDoc, addDoc } from './firebase-config.
       }
 
       // 2. Projects
-      const projectsSnapshot = await getDocs(collection(db, 'projects'));
-      if (!projectsSnapshot.empty) {
-        // Home Page Slider
+      try {
+        const projectsSnapshot = await getDocs(collection(db, 'projects'));
         const projectsContainer = document.querySelector('#projects .scroll-row');
-        // All Projects Page
         const allProjectsGrid = document.getElementById('all-projects-grid');
-
         const containers = [];
         if (projectsContainer) containers.push(projectsContainer);
         if (allProjectsGrid) containers.push(allProjectsGrid);
 
-        if (containers.length > 0) {
-          containers.forEach(c => c.innerHTML = '');
+        if (!projectsSnapshot.empty) {
+          if (containers.length > 0) {
+            containers.forEach(c => c.innerHTML = '');
 
-          projectsSnapshot.forEach(doc => {
-            const data = doc.data();
-            const card = document.createElement('div');
-            card.className = 'card project-card reveal pending';
-            card.dataset.title = data.title;
-            card.dataset.img = data.img || '';
-            card.dataset.tech = data.subtitle;
-            card.dataset.desc = data.desc;
-            card.dataset.link = data.link;
+            projectsSnapshot.forEach(doc => {
+              const data = doc.data();
+              const card = document.createElement('div');
+              card.className = 'card project-card reveal pending';
+              card.dataset.title = data.title;
+              card.dataset.img = data.img || '';
+              card.dataset.tech = data.subtitle;
+              card.dataset.desc = data.desc;
+              card.dataset.link = data.link;
 
-            card.innerHTML = `
-                        <div class="card-header">
-                            <h3 class="card-title">${data.title}</h3>
-                            <span class="card-pill">New</span>
-                        </div>
-                        <div class="project-thumb-wrap">
-                             <img src="${data.img || 'images/placeholder.jpg'}" alt="${data.title}" class="project-thumb" onerror="this.style.display='none'">
-                        </div>
-                        <div class="card-body">${data.desc}</div>
-                        <div class="card-tags">
-                            <span class="tag">${data.subtitle}</span>
-                        </div>
-                    `;
-            containers.forEach(c => {
-              const clone = card.cloneNode(true);
-              c.appendChild(clone);
-              observer.observe(clone);
+              card.innerHTML = `
+                            <div class="card-header">
+                                <h3 class="card-title">${data.title}</h3>
+                                <span class="card-pill">New</span>
+                            </div>
+                            <div class="project-thumb-wrap">
+                                 <img src="${data.img || 'images/placeholder.jpg'}" alt="${data.title}" class="project-thumb" onerror="this.style.display='none'">
+                            </div>
+                            <div class="card-body">${data.desc}</div>
+                            <div class="card-tags">
+                                <span class="tag">${data.subtitle}</span>
+                            </div>
+                        `;
+              containers.forEach(c => {
+                const clone = card.cloneNode(true);
+                c.appendChild(clone);
+                observer.observe(clone);
+              });
             });
-          });
+          }
+        } else {
+          if (allProjectsGrid) allProjectsGrid.innerHTML = '<p style="text-align:center; color: #94a3b8;">No projects found.</p>';
         }
+      } catch (err) {
+        console.error("Projects load error:", err);
+        const allProjectsGrid = document.getElementById('all-projects-grid');
+        if (allProjectsGrid) allProjectsGrid.innerHTML = '<p style="color: red; text-align:center;">Failed to load projects. Check console.</p>';
       }
 
       // 3. Certifications
-      const certSnapshot = await getDocs(collection(db, 'certificates'));
-      if (!certSnapshot.empty) {
-        // Home Page Slider
+      try {
+        const certSnapshot = await getDocs(collection(db, 'certificates'));
         const certContainer = document.querySelector('#certifications .scroll-row');
-        // All Certifications Page
         const allCertsGrid = document.getElementById('all-certifications-grid');
-
         const containers = [];
         if (certContainer) containers.push(certContainer);
         if (allCertsGrid) containers.push(allCertsGrid);
 
-        if (containers.length > 0) {
-          containers.forEach(c => c.innerHTML = '');
+        if (!certSnapshot.empty) {
+          if (containers.length > 0) {
+            containers.forEach(c => c.innerHTML = '');
 
-          certSnapshot.forEach(doc => {
-            const data = doc.data();
-            const card = document.createElement('div');
-            card.className = 'card cert-card reveal pending';
-            card.dataset.title = data.title;
-            card.dataset.img = data.img || '';
-            card.dataset.org = data.subtitle;
-            card.dataset.link = data.link;
+            certSnapshot.forEach(doc => {
+              const data = doc.data();
+              const card = document.createElement('div');
+              card.className = 'card cert-card reveal pending';
+              card.dataset.title = data.title;
+              card.dataset.img = data.img || '';
+              card.dataset.org = data.subtitle;
+              card.dataset.link = data.link;
 
-            card.innerHTML = `
-                        <div class="cert-thumb-wrap">
-                            <img src="${data.img || 'images/placeholder.jpg'}" alt="${data.title}" class="cert-thumb" onerror="this.style.display='none'">
-                        </div>
-                        <div class="card-body">
-                             <strong>${data.title}</strong><br>
-                             ${data.subtitle}
-                        </div>
-                    `;
-            containers.forEach(c => {
-              const clone = card.cloneNode(true);
-              c.appendChild(clone);
-              observer.observe(clone);
+              card.innerHTML = `
+                            <div class="cert-thumb-wrap">
+                                <img src="${data.img || 'images/placeholder.jpg'}" alt="${data.title}" class="cert-thumb" onerror="this.style.display='none'">
+                            </div>
+                            <div class="card-body">
+                                 <strong>${data.title}</strong><br>
+                                 ${data.subtitle}
+                            </div>
+                        `;
+              containers.forEach(c => {
+                const clone = card.cloneNode(true);
+                c.appendChild(clone);
+                observer.observe(clone);
+              });
             });
-          });
+          }
+        } else {
+          if (allCertsGrid) allCertsGrid.innerHTML = '<p style="text-align:center; color: #94a3b8;">No certifications found.</p>';
         }
+      } catch (err) {
+        console.error("Certifications load error:", err);
+        const allCertsGrid = document.getElementById('all-certifications-grid');
+        if (allCertsGrid) allCertsGrid.innerHTML = '<p style="color: red; text-align:center;">Failed to load certifications. Check console.</p>';
       }
 
       // 4. Internships
