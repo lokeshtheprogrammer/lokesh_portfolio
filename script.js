@@ -197,7 +197,7 @@ import { db, collection, getDocs, doc, getDoc, addDoc } from './firebase-config.
                                 <span class="card-pill">New</span>
                             </div>
                             <div class="project-thumb-wrap">
-                                 <img src="${data.img || 'images/placeholder.jpg'}" alt="${data.title}" class="project-thumb" onerror="this.style.display='none'">
+                                 <img src="${data.img || 'images/placeholder.jpg'}" alt="${data.title}" class="project-thumb" loading="lazy" decoding="async" onerror="this.style.display='none'">
                             </div>
                             <div class="card-body">${data.desc}</div>
                             <div class="card-tags">
@@ -246,7 +246,7 @@ import { db, collection, getDocs, doc, getDoc, addDoc } from './firebase-config.
 
               card.innerHTML = `
                             <div class="cert-thumb-wrap">
-                                <img src="${data.img || 'images/placeholder.jpg'}" alt="${data.title}" class="cert-thumb" onerror="this.style.display='none'">
+                                <img src="${data.img || 'images/placeholder.jpg'}" alt="${data.title}" class="cert-thumb" loading="lazy" decoding="async" onerror="this.style.display='none'">
                             </div>
                             <div class="card-body">
                                  <strong>${data.title}</strong><br>
@@ -306,7 +306,7 @@ import { db, collection, getDocs, doc, getDoc, addDoc } from './firebase-config.
             card.className = 'card edu-card reveal pending';
             card.innerHTML = `
               <div class="edu-header">
-                ${data.img ? `<img src="${data.img}" class="edu-logo">` : ''}
+                ${data.img ? `<img src="${data.img}" class="edu-logo" loading="lazy" decoding="async">` : ''}
                 <div>
                   <h3 class="card-title">${data.title}</h3>
                   <span class="card-pill">${data.subtitle.split('·')[1] || ''}</span>

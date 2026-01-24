@@ -355,10 +355,15 @@
             try {
                 if (file.type.startsWith('image/')) {
                     if (typeof imageCompression !== 'undefined') {
-                        uploadStatus.innerHTML = '⚡ Optimizing image... <br><span style="font-size:10px; color:#94a3b8">(Making it fast)</span>';
-                        const compressedBlob = await imageCompression(file, options);
-                        return new File([compressedBlob], file.name, {
-                            type: file.type,
+                        uploadStatus.innerHTML = '⚡ Optimizing to WebP...';
+                        const compressedBlob = await imageCompression(file, {
+                            ...options,
+                            fileType: 'image/webp' // Convert to WebP
+                        });
+                        // Change extension to .webp
+                        const newName = file.name.split('.').slice(0, -1).join('.') + '.webp';
+                        return new File([compressedBlob], newName, {
+                            type: 'image/webp',
                             lastModified: Date.now()
                         });
                     }
