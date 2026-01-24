@@ -212,7 +212,9 @@ import { db, collection, getDocs, doc, getDoc, addDoc } from './firebase-config.
             });
           }
         } else {
-          if (allProjectsGrid) allProjectsGrid.innerHTML = '<p style="text-align:center; color: #94a3b8;">No projects found.</p>';
+          // Database is empty - Clear static placeholders on Home too so user knows!
+          if (projectsContainer) projectsContainer.innerHTML = '<p class="text-center" style="width:100%">No projects added to database yet.</p>';
+          if (allProjectsGrid) allProjectsGrid.innerHTML = '<p style="text-align:center; color: #94a3b8;">No projects found in database.</p>';
         }
       } catch (err) {
         console.error("Projects load error:", err);
@@ -259,7 +261,9 @@ import { db, collection, getDocs, doc, getDoc, addDoc } from './firebase-config.
             });
           }
         } else {
-          if (allCertsGrid) allCertsGrid.innerHTML = '<p style="text-align:center; color: #94a3b8;">No certifications found.</p>';
+          // Database is empty - Clear static placeholders
+          if (certContainer) certContainer.innerHTML = '<p class="text-center" style="width:100%">No certifications added to database yet.</p>';
+          if (allCertsGrid) allCertsGrid.innerHTML = '<p style="text-align:center; color: #94a3b8;">No certifications found in database.</p>';
         }
       } catch (err) {
         console.error("Certifications load error:", err);
