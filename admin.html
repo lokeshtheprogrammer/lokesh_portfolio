@@ -327,16 +327,16 @@
         // Image Compression Helper
         async function compressImage(file) {
             const options = {
-                maxSizeMB: 0.8,
-                maxWidthOrHeight: 1920,
-                useWebWorker: true
+                maxSizeMB: 0.4, // Aggressive compression for speed (Max 400KB)
+                maxWidthOrHeight: 1280, // efficient standard web size
+                useWebWorker: true,
+                initialQuality: 0.6
             };
             try {
                 if (file.type.startsWith('image/')) {
                     if (typeof imageCompression !== 'undefined') {
-                        uploadStatus.textContent = 'Optimizing image...';
+                        uploadStatus.innerHTML = '⚡ Optimizing image... <br><span style="font-size:10px; color:#94a3b8">(Making it fast)</span>';
                         const compressedBlob = await imageCompression(file, options);
-                        // Convert Blob back to File to preserve name
                         return new File([compressedBlob], file.name, {
                             type: file.type,
                             lastModified: Date.now()
@@ -441,7 +441,13 @@
                 return;
             }
 
-            resumeStatus.textContent = 'Uploading resume...';
+            // Size Warning for PDF
+            if (file.size > 3 * 1024 * 1024) { // > 3MB
+                const proceed = confirm(`⚠️ Large Resume Detected (${(file.size / 1024 / 1024).toFixed(2)} MB).\n\nThis will take time to upload.\n\nTip: Compressing your PDF below 1MB makes your website much faster.\n\nContinue anyway?`);
+                if (!proceed) return;
+            }
+
+            resumeStatus.textContent = 'Uploading resume... (Please wait)';
             try {
                 const url = await uploadWithProgress(file, `resumes/latest_resume.pdf`);
                 // Update a global config document in Firestore

@@ -515,6 +515,15 @@ section {
   color: var(--text-muted);
 }
 
+/* Performance Optimizations */
+section,
+.cards-grid {
+  content-visibility: auto;
+  /* Skip rendering off-screen content */
+  contain-intrinsic-size: 1000px;
+  /* Placeholder height to prevent scrollbar jumps */
+}
+
 /* Certifications images placeholder */
 
 .cert-images {
